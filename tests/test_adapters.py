@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from mcp_manager.adapters import adapter_by_id, normalized_servers, parse_source, patch_source
@@ -13,6 +14,14 @@ from mcp_manager.toml_source import TomlSourceError, parse as parse_toml
 
 
 class AdapterTests(unittest.TestCase):
+    def setUp(self):
+        # Never inspect the developer's actual agent configuration while testing.
+        saved = patch.dict(os.environ)
+        saved.start()
+        self.addCleanup(saved.stop)
+        for key in ("CODEX_HOME", "GEMINI_CLI_HOME"):
+            os.environ.pop(key, None)
+
     def test_catalog_contains_every_required_agent(self):
         expected = {"codex", "claude", "opencode", "gemini", "antigravity", "copilot", "crush", "pi", "omp", "grok"}
         self.assertTrue(expected.issubset({adapter.id for adapter in __import__("mcp_manager.adapters", fromlist=["adapters"]).adapters()}))

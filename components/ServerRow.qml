@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Button {
@@ -9,7 +9,7 @@ Button {
   signal chosen()
   Layout.fillWidth: true
   Layout.minimumWidth: 0
-  Layout.preferredHeight: Style.space(56)
+  Layout.preferredHeight: Commons.Style.space(56)
   bordered: true
   background: Qt.alpha(root.foreground, 0.025)
   hasCursor: selected

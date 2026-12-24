@@ -1,33 +1,33 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
   id: root
   property var server: null
   property string sourceId: ""
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string transportMode: root.server && ["http", "sse"].indexOf(String(root.server.transport || "")) !== -1 ? "http" : "stdio"
   signal saveRequested(var value)
   signal cancelled()
   Layout.fillWidth: true
-  implicitHeight: form.implicitHeight + Style.space(18)
+  implicitHeight: form.implicitHeight + Commons.Style.space(18)
   color: Qt.alpha(root.foreground, 0.06)
-  radius: Style.cornerRadius
+  radius: Commons.Style.cornerRadius
   border.width: 1
-  border.color: Qt.alpha(Color.accent, 0.35)
+  border.color: Qt.alpha(Commons.Color.accent, 0.35)
 
   ColumnLayout {
     id: form
     anchors.fill: parent
-    anchors.margins: Style.space(9)
-    spacing: Style.space(7)
-    Text { text: root.server ? "EDIT SERVER" : "ADD SERVER"; color: root.foreground; font.family: Style.font.family; font.pixelSize: Style.font.body; font.bold: true }
+    anchors.margins: Commons.Style.space(9)
+    spacing: Commons.Style.space(7)
+    Text { textFormat: Text.PlainText; text: root.server ? "EDIT SERVER" : "ADD SERVER"; color: root.foreground; font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.body; font.bold: true }
     RowLayout {
       Layout.fillWidth: true
-      Text { text: "Transport"; color: Qt.alpha(root.foreground, 0.75); font.family: Style.font.family; font.pixelSize: Style.font.caption }
+      Text { textFormat: Text.PlainText; text: "Transport"; color: Qt.alpha(root.foreground, 0.75); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption }
       Button { text: (root.transportMode === "stdio" ? "✓ " : "") + "Local command"; enabled: !root.server; onClicked: root.transportMode = "stdio" }
       Button { text: (root.transportMode === "http" ? "✓ " : "") + "HTTP"; enabled: !root.server; onClicked: root.transportMode = "http" }
       Item { Layout.fillWidth: true }
@@ -38,23 +38,23 @@ Rectangle {
       id: argsField
       visible: root.transportMode === "stdio"
       Layout.fillWidth: true
-      Layout.preferredHeight: Style.space(72)
+      Layout.preferredHeight: Commons.Style.space(72)
       placeholderText: "Arguments — one per line"
       text: root.server && root.server.args ? root.server.args.join("\n") : ""
       wrapMode: TextEdit.NoWrap
       color: root.foreground
       font.family: "monospace"
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Commons.Style.font.caption
       background: Rectangle {
         color: Qt.alpha(root.foreground, 0.045)
         border.width: 1
         border.color: Qt.alpha(root.foreground, 0.18)
-        radius: Style.cornerRadius
+        radius: Commons.Style.cornerRadius
       }
     }
     TextField { id: cwdField; visible: root.transportMode === "stdio"; Layout.fillWidth: true; placeholderText: "Working directory (optional)"; text: root.server ? String(root.server.cwd || "") : "" }
     TextField { id: urlField; visible: root.transportMode === "http"; Layout.fillWidth: true; placeholderText: root.server && root.server.url && root.server.url.state === "set" ? "URL hidden — leave blank to preserve" : "HTTP URL"; text: root.server && root.server.url && root.server.url.state !== "set" && root.server.url.display ? String(root.server.url.display) : "" }
-    Text { Layout.fillWidth: true; text: "Existing secret and environment values remain hidden and are never copied automatically."; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption; wrapMode: Text.WordWrap }
+    Text { textFormat: Text.PlainText; Layout.fillWidth: true; text: "Existing secret and environment values remain hidden and are never copied automatically."; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption; wrapMode: Text.WordWrap }
     RowLayout {
       Layout.fillWidth: true
       Item { Layout.fillWidth: true }

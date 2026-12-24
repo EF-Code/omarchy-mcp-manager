@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.ef-code.mcp-manager",
+  "id": "io.github.ef-code.omarchy-mcp-manager",
   "name": "MCP Manager",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "EF-Code",
   "license": "MIT",
   "description": "Discover and safely manage MCP servers across your Omarchy coding agents.",
