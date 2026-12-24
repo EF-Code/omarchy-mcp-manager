@@ -35,13 +35,31 @@ Review the repository before enabling it; Omarchy plugins run unsandboxed:
 
 ```sh
 omarchy plugin add https://github.com/EF-Code/omarchy-mcp-manager.git
-omarchy plugin enable io.github.ef-code.mcp-manager right
+omarchy plugin enable io.github.ef-code.omarchy-mcp-manager right
 ```
 
 The first scan is read-only. Click the bar icon to open the anchored panel. The
 right mouse button refreshes discovery. Use `h`/`l` for agents, `j`/`k` for
 servers, `[`/`]` for sources, `/` for search, `r` to refresh, `?` for help,
 Enter to edit, Space to preview enable/disable, and Escape to close.
+
+### Upgrading from the retired marketplace listing
+
+The previous marketplace ID, `io.github.ef-code.mcp-manager`, was retired.
+If you installed that version, first disable and remove the old plugin before
+installing the current version to avoid running two copies. This is an explicit
+user action; no migration or deletion happens automatically.
+
+```sh
+omarchy plugin disable io.github.ef-code.mcp-manager
+omarchy plugin remove io.github.ef-code.mcp-manager
+```
+
+Then use the installation commands above. The local XDG state/cache/runtime
+directory name (`omarchy-mcp-manager`) and agent configuration paths are
+unchanged. Keep your existing state and backups for recovery. Review any
+outstanding operation before switching, and do not remove MCP configuration
+files.
 
 ## Editing, imports, and recovery
 
@@ -89,8 +107,8 @@ external runtime library is required.
 To remove the plugin without touching agent configuration:
 
 ```sh
-omarchy plugin disable io.github.ef-code.mcp-manager
-omarchy plugin remove io.github.ef-code.mcp-manager
+omarchy plugin disable io.github.ef-code.omarchy-mcp-manager
+omarchy plugin remove io.github.ef-code.omarchy-mcp-manager
 ```
 
 Removing the plugin does not delete agent MCP files. To remove only MCP

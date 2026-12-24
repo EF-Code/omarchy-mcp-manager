@@ -2,6 +2,15 @@
 
 All notable changes to MCP Manager are documented here.
 
+## [1.1.1] - 2026-12-24
+
+- Qualify Commons singletons explicitly for Qt 6.12 compatibility.
+- Render local configuration labels as plain text, not formatted markup.
+- Use the new marketplace ID `io.github.ef-code.omarchy-mcp-manager` and
+  document the explicit transition from the retired ID without changing
+  existing local configuration and state paths.
+- Isolate agent-discovery tests from the host's agent-home overrides.
+
 ## [1.1.0] - 2026-08-25
 
 - Completed cross-agent copying: a conversion preview now identifies the exact

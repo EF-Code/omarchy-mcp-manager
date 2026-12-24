@@ -2,20 +2,20 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "McpModel.js" as Model
 import "components"
 
 Panel {
   id: root
-  moduleName: "io.github.ef-code.mcp-manager"
+  moduleName: "io.github.ef-code.omarchy-mcp-manager"
   manageIpc: false
 
   property var anchorItem: null
   property var hostWidget: null
-  property color foreground: bar ? bar.barForeground : Color.foreground
-  property color surface: Color.popups.background
+  property color foreground: bar ? bar.barForeground : Commons.Color.foreground
+  property color surface: Commons.Color.popups.background
   property int selectedAgentIndex: 0
   property int selectedSourceIndex: 0
   property int selectedServerIndex: 0
@@ -42,7 +42,7 @@ Panel {
   readonly property var selectedSource: sources.length > 0 && selectedSourceIndex >= 0 && selectedSourceIndex < sources.length ? sources[selectedSourceIndex] : null
   readonly property var servers: Model.serversFrom(selectedSource, query, filter)
   readonly property var selectedServer: servers.length > 0 && selectedServerIndex >= 0 && selectedServerIndex < servers.length ? servers[selectedServerIndex] : null
-  readonly property string mode: Model.responsiveMode(!!(bar && bar.vertical), panel.screenW, panel.screenH, Style.fontScale)
+  readonly property string mode: Model.responsiveMode(!!(bar && bar.vertical), panel.screenW, panel.screenH, Commons.Style.fontScale)
   readonly property var conversionTargets: Model.writableAgentIds(agents, selectedAgent ? String(selectedAgent.id) : "")
   readonly property string conversionTargetName: Model.agentNameById(agents, conversionTarget)
 
@@ -315,8 +315,8 @@ Panel {
     bar: root.bar
     open: root.opened
     focusTarget: keyCatcher
-    contentWidth: fittedContentWidth(Style.space(670))
-    contentHeight: fittedContentHeight(contentColumn.implicitHeight, Style.space(690))
+    contentWidth: fittedContentWidth(Commons.Style.space(670))
+    contentHeight: fittedContentHeight(contentColumn.implicitHeight, Commons.Style.space(690))
 
     PanelKeyCatcher {
       id: keyCatcher
@@ -351,15 +351,16 @@ Panel {
         ColumnLayout {
           id: contentColumn
           width: panelFlick.width
-          spacing: Style.space(10)
+          spacing: Commons.Style.space(10)
 
           RowLayout {
             Layout.fillWidth: true
             Text {
+              textFormat: Text.PlainText
               text: "MCP MANAGER"
               color: root.foreground
-              font.family: Style.font.family
-              font.pixelSize: Style.font.title
+              font.family: Commons.Style.font.family
+              font.pixelSize: Commons.Style.font.title
               font.bold: true
             }
             Item { Layout.fillWidth: true }
@@ -406,9 +407,9 @@ Panel {
           Flow {
             id: globalTools
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(Style.space(38), childrenRect.height)
-            Layout.minimumHeight: Style.space(38)
-            spacing: Style.space(5)
+            Layout.preferredHeight: Math.max(Commons.Style.space(38), childrenRect.height)
+            Layout.minimumHeight: Commons.Style.space(38)
+            spacing: Commons.Style.space(5)
             Button { text: "Import"; focusable: true; onClicked: root.showImport() }
             Button { text: "Compare"; focusable: true; onClicked: root.showComparison() }
             Button { text: "Doctor"; tooltipText: "Open static diagnostics"; focusable: true; onClicked: root.showDiagnostics() }
@@ -457,20 +458,20 @@ Panel {
             sourceComponent: Component {
               Rectangle {
                 width: parent ? parent.width : 0
-                implicitHeight: helpColumn.implicitHeight + Style.space(16)
+                implicitHeight: helpColumn.implicitHeight + Commons.Style.space(16)
                 color: Qt.alpha(root.foreground, 0.06)
-                radius: Style.cornerRadius
+                radius: Commons.Style.cornerRadius
                 ColumnLayout {
                   id: helpColumn
                   anchors.fill: parent
-                  anchors.margins: Style.space(8)
+                  anchors.margins: Commons.Style.space(8)
                   Repeater {
                     model: Model.keyHelp()
                     RowLayout {
                       required property var modelData
                       Layout.fillWidth: true
-                      Text { text: modelData.key; color: Color.accent; font.family: "monospace"; font.pixelSize: Style.font.caption; Layout.preferredWidth: Style.space(90) }
-                      Text { text: modelData.label; color: root.foreground; font.family: Style.font.family; font.pixelSize: Style.font.caption }
+                      Text { textFormat: Text.PlainText; text: modelData.key; color: Commons.Color.accent; font.family: "monospace"; font.pixelSize: Commons.Style.font.caption; Layout.preferredWidth: Commons.Style.space(90) }
+                      Text { textFormat: Text.PlainText; text: modelData.label; color: root.foreground; font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption }
                     }
                   }
                 }
@@ -486,11 +487,11 @@ Panel {
           Component {
             id: wideNavigation
             RowLayout {
-              spacing: Style.space(10)
+              spacing: Commons.Style.space(10)
               AgentRail {
-                Layout.preferredWidth: Style.space(180)
-                Layout.minimumWidth: Style.space(150)
-                Layout.maximumWidth: Style.space(190)
+                Layout.preferredWidth: Commons.Style.space(180)
+                Layout.minimumWidth: Commons.Style.space(150)
+                Layout.maximumWidth: Commons.Style.space(190)
                 Layout.alignment: Qt.AlignTop
                 agents: root.agents
                 selectedIndex: root.selectedAgentIndex
@@ -500,24 +501,24 @@ Panel {
               Rectangle {
                 Layout.preferredWidth: 1
                 Layout.fillHeight: true
-                Layout.minimumHeight: Style.space(140)
+                Layout.minimumHeight: Commons.Style.space(140)
                 color: Qt.alpha(root.foreground, 0.16)
               }
               ColumnLayout {
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
                 Layout.alignment: Qt.AlignTop
-                Text { text: root.selectedAgent ? String(root.selectedAgent.name) : "No configured agents"; color: root.foreground; font.family: Style.font.family; font.pixelSize: Style.font.subtitle; font.bold: true }
-                Text { Layout.fillWidth: true; text: root.selectedAgent ? String(root.selectedAgent.notes || "") : "Discovery is allowlisted and local-only."; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption; wrapMode: Text.WordWrap }
-                Text { visible: root.sources.length > 0; text: "SOURCE " + (root.selectedSourceIndex + 1) + " OF " + root.sources.length; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption; font.bold: true }
+                Text { textFormat: Text.PlainText; text: root.selectedAgent ? String(root.selectedAgent.name) : "No configured agents"; color: root.foreground; font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.subtitle; font.bold: true }
+                Text { textFormat: Text.PlainText; Layout.fillWidth: true; text: root.selectedAgent ? String(root.selectedAgent.notes || "") : "Discovery is allowlisted and local-only."; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption; wrapMode: Text.WordWrap }
+                Text { textFormat: Text.PlainText; visible: root.sources.length > 0; text: "SOURCE " + (root.selectedSourceIndex + 1) + " OF " + root.sources.length; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption; font.bold: true }
                 RowLayout {
                   Layout.fillWidth: true
                   visible: root.sources.length > 0
                   Button { text: "‹"; tooltipText: "Previous source ([)"; focusable: true; onClicked: root.selectSource(root.selectedSourceIndex - 1) }
-                  SourceCard { Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.maximumWidth: Style.space(420); source: root.selectedSource; selected: true; foreground: root.foreground; onChosen: root.selectSource(root.selectedSourceIndex) }
+                  SourceCard { Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.maximumWidth: Commons.Style.space(420); source: root.selectedSource; selected: true; foreground: root.foreground; onChosen: root.selectSource(root.selectedSourceIndex) }
                   Button { text: "›"; tooltipText: "Next source (])"; focusable: true; onClicked: root.selectSource(root.selectedSourceIndex + 1) }
                 }
-                Text { visible: root.sources.length === 0; text: "No known source exists yet."; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption }
+                Text { textFormat: Text.PlainText; visible: root.sources.length === 0; text: "No known source exists yet."; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption }
               }
             }
           }
@@ -526,10 +527,10 @@ Panel {
             id: compactNavigation
             ColumnLayout {
               Layout.fillWidth: true
-              Text { text: root.selectedAgent ? String(root.selectedAgent.name) : "No configured agents"; color: root.foreground; font.family: Style.font.family; font.pixelSize: Style.font.subtitle; font.bold: true }
+              Text { textFormat: Text.PlainText; text: root.selectedAgent ? String(root.selectedAgent.name) : "No configured agents"; color: root.foreground; font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.subtitle; font.bold: true }
               Flickable {
                 Layout.fillWidth: true
-                Layout.preferredHeight: Style.space(56)
+                Layout.preferredHeight: Commons.Style.space(56)
                 contentWidth: compactAgents.implicitWidth
                 contentHeight: height
                 clip: true
@@ -537,14 +538,14 @@ Panel {
                 boundsBehavior: Flickable.StopAtBounds
                 Row {
                   id: compactAgents
-                  spacing: Style.space(5)
+                  spacing: Commons.Style.space(5)
                   Repeater {
                     model: root.agents
                     AgentCard {
                       required property var modelData
                       required property int index
-                      width: Style.space(150)
-                      height: Style.space(46)
+                      width: Commons.Style.space(150)
+                      height: Commons.Style.space(46)
                       agent: modelData
                       selected: index === root.selectedAgentIndex
                       foreground: root.foreground
@@ -553,7 +554,7 @@ Panel {
                   }
                 }
               }
-              Text { visible: root.sources.length > 0; text: "SOURCE " + (root.selectedSourceIndex + 1) + " OF " + root.sources.length; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption; font.bold: true }
+              Text { textFormat: Text.PlainText; visible: root.sources.length > 0; text: "SOURCE " + (root.selectedSourceIndex + 1) + " OF " + root.sources.length; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption; font.bold: true }
               RowLayout {
                 Layout.fillWidth: true
                 visible: root.sources.length > 0
@@ -561,7 +562,7 @@ Panel {
                 SourceCard { Layout.fillWidth: true; Layout.minimumWidth: 0; source: root.selectedSource; selected: true; foreground: root.foreground; onChosen: root.selectSource(root.selectedSourceIndex) }
                 Button { text: "›"; tooltipText: "Next source (])"; focusable: true; onClicked: root.selectSource(root.selectedSourceIndex + 1) }
               }
-              Text { visible: root.sources.length === 0; text: "No known source exists yet."; color: Qt.alpha(root.foreground, 0.7); font.family: Style.font.family; font.pixelSize: Style.font.caption }
+              Text { textFormat: Text.PlainText; visible: root.sources.length === 0; text: "No known source exists yet."; color: Qt.alpha(root.foreground, 0.7); font.family: Commons.Style.font.family; font.pixelSize: Commons.Style.font.caption }
             }
           }
 
@@ -570,9 +571,9 @@ Panel {
           Flow {
             id: sourceActions
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(Style.space(38), childrenRect.height)
-            Layout.minimumHeight: Style.space(38)
-            spacing: Style.space(5)
+            Layout.preferredHeight: Math.max(Commons.Style.space(38), childrenRect.height)
+            Layout.minimumHeight: Commons.Style.space(38)
+            spacing: Commons.Style.space(5)
             Button { text: "Add"; focusable: true; enabled: !!(root.selectedSource && root.selectedSource.writable); onClicked: root.prepareAdd() }
             Button { text: "Edit"; focusable: true; enabled: !!(root.selectedServer && root.selectedSource && root.selectedSource.writable); onClicked: root.prepareEdit() }
             Button { text: "Duplicate"; focusable: true; enabled: !!(root.selectedServer && root.selectedSource && root.selectedSource.writable); onClicked: root.prepareDuplicate() }

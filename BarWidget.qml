@@ -1,12 +1,11 @@
 import QtQuick
 import QtQuick.Shapes
 import Quickshell.Io
-import qs.Commons
 import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "io.github.ef-code.mcp-manager"
+  moduleName: "io.github.ef-code.omarchy-mcp-manager"
 
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false

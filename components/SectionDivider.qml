@@ -1,15 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.Commons
+import qs.Commons as Commons
 
 RowLayout {
   id: root
   property string label: ""
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   Layout.fillWidth: true
-  Layout.topMargin: Style.space(5)
-  Layout.bottomMargin: Style.space(2)
-  spacing: Style.space(8)
+  Layout.topMargin: Commons.Style.space(5)
+  Layout.bottomMargin: Commons.Style.space(2)
+  spacing: Commons.Style.space(8)
 
   Rectangle {
     Layout.fillWidth: true
@@ -18,11 +18,13 @@ RowLayout {
   }
 
   Text {
+
+    textFormat: Text.PlainText
     visible: root.label !== ""
     text: root.label
     color: Qt.alpha(root.foreground, 0.62)
-    font.family: Style.font.family
-    font.pixelSize: Style.font.caption
+    font.family: Commons.Style.font.family
+    font.pixelSize: Commons.Style.font.caption
     font.bold: true
     font.letterSpacing: 0.7
   }

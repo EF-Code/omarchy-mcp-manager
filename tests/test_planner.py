@@ -2,6 +2,7 @@ import os
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from mcp_manager.conversion import conversion_preview, find_server
@@ -11,6 +12,14 @@ from mcp_manager.planner import PlanError, apply, plan, plan_restore
 
 
 class PlannerTests(unittest.TestCase):
+    def setUp(self):
+        # Never inspect the developer's actual agent configuration while testing.
+        saved = patch.dict(os.environ)
+        saved.start()
+        self.addCleanup(saved.stop)
+        for key in ("CODEX_HOME", "GEMINI_CLI_HOME"):
+            os.environ.pop(key, None)
+
     def test_plan_rejects_regular_parent_directory_replacement(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

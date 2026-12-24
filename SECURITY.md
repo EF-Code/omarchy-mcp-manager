@@ -7,7 +7,7 @@ so every filesystem boundary is treated as hostile input.
 
 ## Supported versions
 
-The latest `1.0.x` release is supported. Older releases should be upgraded
+The latest `1.1.x` release is supported. Older releases should be upgraded
 before investigating a report.
 
 ## Reporting privately
@@ -45,4 +45,4 @@ plugin does not provide a sandbox for the agents it inspects. Imported files
 default to read-only and manage-in-place requires explicit authorization for
 the exact file.
 
-The current repository audit record is in [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
+Repository regression and safety checks are documented in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,6 +1,11 @@
 # Marketplace submission record
 
-The owner submitted [marketplace issue #2315](https://github.com/HANCORE-linux/omarchy-plugin-marketplace/issues/2315).
+The original listing was submitted by the owner in [marketplace issue #2315](https://github.com/HANCORE-linux/omarchy-plugin-marketplace/issues/2315).
+
+The original listing has since been retired. Release 1.1.1 uses the fresh
+plugin ID `io.github.ef-code.omarchy-mcp-manager`; the original ID must not
+be reused. See the README for the explicit transition without removal of
+agent configurations or local state.
 
 ## Candidate metadata
 
@@ -10,7 +15,7 @@ The owner submitted [marketplace issue #2315](https://github.com/HANCORE-linux/o
 - Suggested missing tag: `mcp`
 - Candidate commit: use the exact reviewed commit from the release handoff
 
-## Issue body
+## Historical issue body (1.1.0)
 
 MCP Manager is a native Omarchy Quattro bar widget that discovers configured
 coding agents and provides a safe, local-first view of their MCP servers.
@@ -27,7 +32,7 @@ atomic replacement, bounded backups, readback verification, and drift refusal.
 Unsupported or malformed sources remain visible with explicit read-only
 diagnostics.
 
-Version 1.1.0 was exercised in the real Omarchy 4.0.0-1 shell on Hyprland
+The previous version 1.1.0 was exercised in the real Omarchy 4.0.0-1 shell on Hyprland
 workspace 3. The live scan displayed 10 configured agents and 12 redacted MCP
 servers; the MCP bar mark, section hierarchy, reversible static-diagnostic
 ignores, keyboard agent navigation, OpenCode server selection, and the
